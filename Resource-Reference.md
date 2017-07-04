@@ -1,6 +1,6 @@
-##Resource Reference
+## Resource Reference
 
-###PuppetForge::User
+### PuppetForge::User
 
 Slug format: `<username>`
 
@@ -8,7 +8,7 @@ Slug format: `<username>`
 user = PuppetForge::User.find('puppetlabs')
 ```
 
-####Properties
+#### Properties
 
 Property      | Description                             | Example
 ------------- | --------------------------------------- | ----------------------------------------
@@ -20,13 +20,13 @@ gravatar_id   | Unique identifier for user's Gravatar   | <pre>>> user.gravatar_
 created_at    | Date and time user was created          | <pre>>> user.created_at<br>=> "2010-05-19 05:46:26 -0700"</pre>
 updated_at    | Date and time user was last updated     | <pre>>> user.updated_at<br>=> "2014-02-26 12:30:59 -0800"</pre>
 
-####Associations
+#### Associations
 
 Association   | Description                                    | Example
 ------------- | ---------------------------------------------- | ----------------------------------------
 modules       | Restricts the scope of queries to that of modules owned by this user  | <pre>>> user.modules.total<br>=> 78</pre>
 
-###PuppetForge::Module
+### PuppetForge::Module
 
 Slug format: `<owner>-<name>`
 
@@ -34,7 +34,7 @@ Slug format: `<owner>-<name>`
 mod = PuppetForge::Module.find('puppetlabs-apache')
 ```
 
-####Properties
+#### Properties
 
 Property      | Description                              | Example
 ------------- | ---------------------------------------- | ----------------------------------------
@@ -46,7 +46,7 @@ issues_url    | URL for reporting issues/bugs for module | <pre>>> mod.issues_ur
 created_at    | Date and time module was first published | <pre>>> mod.created_at<br>=> "2010-05-20 22:43:19 -0700"</pre>
 updated_at    | Date and time module information was last updated | <pre>>> mod.updated_at<br>=> "2014-05-14 13:07:03 -0700"</pre>
 
-####Associations
+#### Associations
 
 Association     | Description                                        | Example
 --------------- | -------------------------------------------------- | ----------------------------------------
@@ -54,7 +54,7 @@ owner           | PuppetForge::User object representing module owner | <pre>>> m
 current_release | PuppetForge::Release object representing the release of this module with the highest version number (according to Semantic Versioning specification) | <pre>>> mod.current_release<br>=> `#<PuppetForge::V3::Release>`</pre>
 releases        | Array of PuppetForge::Release objects representing all the releases of this module, sorted in descending version order | <pre>>> mod.releases.size<br>=> 20</pre>
 
-###PuppetForge::Release
+### PuppetForge::Release
 
 Slug format: `<owner>-<module_name>-<version>`
 
@@ -62,7 +62,7 @@ Slug format: `<owner>-<module_name>-<version>`
 release = PuppetForge::Release.find('puppetlabs-apache-1.0.1')
 ```
 
-####Properties
+#### Properties
 
 Property      | Description                               | Example
 ------------- | ----------------------------------------- | ----------------------------------------
@@ -80,13 +80,13 @@ download_url  | URL for downloading release tarball       | <pre>>> release.down
 created_at    | Date and time release was first published | <pre>>> release.created_at<br>=> "2014-03-04 16:26:19 -0800"</pre>
 updated_at    | Date and time release information was last updated | <pre>>> release.updated_at<br>=> "2014-03-04 16:26:19 -0800"</pre>
 
-####Associations
+#### Associations
 
 Association     | Description                                        | Example
 --------------- | -------------------------------------------------- | ----------------------------------------
 module          | PuppetForge::Module object representing the parent module of this release | <pre>>> release.module<br>=> `#<PuppetForge::V3::Module>`</pre>
 
-####Methods
+#### Methods
 
 Method          | Description                                        | Example
 --------------- | -------------------------------------------------- | ----------------------------------------
